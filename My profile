@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maruf Abdullah miki - Profile</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            --secondary-bg: #f3f6fd;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-gray: #666666;
+            --accent-yellow: #ffd700;
+            --accent-blue: #2563eb;
+            --accent-green: #22c55e;
+            --accent-purple: #9333ea;
+            --btn-dark: #1f2937;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary-bg);
+            color: var(--text-dark);
+            padding-bottom: 50px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .btn-connect {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            overflow: hidden;
+            margin-bottom: 30px;
+            min-height: 400px;
+        }
+
+        .hero-left {
+            flex: 1;
+            background: var(--primary-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+            min-width: 350px;
+        }
+
+        .profile-img-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: #ddd; /* Fallback */
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .role-badge {
+            background-color: var(--accent-yellow);
+            color: var(--text-dark);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hero-right {
+            flex: 1.5;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .hero-title {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .bg-yellow-light { background: #fff9c4; color: #f59e0b; }
+        .bg-blue-light { background: #dbeafe; color: #2563eb; }
+        .bg-purple-light { background: #f3e8ff; color: #9333ea; }
+        .bg-red-light { background: #fee2e2; color: #ef4444; }
+
+        .info-text h4 {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-bottom: 2px;
+        }
+
+        .info-text p {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-fb-lg {
+            flex: 1;
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-contact-lg {
+            flex: 1;
+            background-color: var(--btn-dark);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Main Grid Layout */
+        .main-content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* About Section */
+        .about-text {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .motto {
+            background: #f0fdf4;
+            color: #166534;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #22c55e;
+            font-style: italic;
+        }
+
+        /* Skills Section */
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar-bg {
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        /* Services Section */
+        .service-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 3px solid transparent;
+        }
+
+        .service-item.blue { border-color: var(--accent-blue); }
+        .service-item.purple { border-color: var(--accent-purple); }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+        
+        .service-content h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .service-content p { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 10px; }
+        
+        .check-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .check-item {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .check-item span { color: var(--accent-green); }
+
+        /* Sidebar Items */
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .detail-row:last-child { border: none; }
+        .detail-label { color: var(--text-gray); font-size: 0.9rem; }
+        .detail-value { font-weight: 600; font-size: 0.9rem; text-align: right; }
+
+        .contact-cta {
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .contact-cta h3 { margin-bottom: 10px; }
+        .contact-cta p { font-size: 0.9rem; margin-bottom: 20px; opacity: 0.9; line-height: 1.5; }
+        .btn-white {
+            background: white;
+            color: var(--accent-blue);
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .education-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .edu-icon {
+            width: 40px;
+            height: 40px;
+            background: #d1fae5;
+            color: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* SVG Icons utility */
+        .icon { width: 18px; height: 18px; fill: currentColor; }
+
+        @media (max-width: 900px) {
+            .hero-card { flex-direction: column; }
+            .hero-left { min-width: auto; padding: 30px; }
+            .main-content-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">M</div>
+            Maruf Abdullah
+        </div>
+        <button class="btn-connect">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Connect
+        </button>
+    </nav>
+
+    <div class="container">
+        
+        <div class="hero-card">
+            <div class="hero-left">
+                <div class="profile-img-container">
+                    <img src="profile.jpg" alt="Maruf Abdullah miki">
+                </div>
+                <div class="role-badge">Student & Freelancer</div>
+            </div>
+            
+            <div class="hero-right">
+                <h1 class="hero-name">Maruf Abdullah miki</h1>
+                <p class="hero-title">CS Student & Web Developer</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon bg-yellow-light">💼</div>
+                        <div class="info-text">
+                            <h4>Profile/Projects</h4>
+                            <p>Add github/Other links</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon bg-green-light" style="background: #dcfce7; color: #166534;">📍</div>
+                        <div class="info-text">
+                            <h4>Location</h4>
+                            <p>Mirpur ecb</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon bg-purple-light">📅</div>
+                        <div class="info-text">
+                            <h4>Birth Date</h4>
+                            <p>09/06/2000</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon bg-red-light">❤</div>
+                        <div class="info-text">
+                            <h4>Relationship</h4>
+                            <p>Single</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <button class="btn-fb-lg">
+                        <svg style="width:20px;height:20px;fill:white;" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        Facebook
+                    </button>
+                    <button class="btn-contact-lg">
+                        <svg style="width:20px;height:20px;fill:white;" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        Contact
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content-grid">
+            
+            <div class="col-left">
+                
+                <div class="card">
+                    <div class="section-header">
+                        <span style="color:var(--accent-blue)">👤</span> About Me
+                    </div>
+                    <p class="about-text">
+                        I am a dedicated student currently pursuing my higher secondary education. Alongside my studies, I'm building my career as a professional freelancer specializing in Facebook Page Management and Graphic Design.
+                    </p>
+                    <div class="motto">
+                        "Dark Soul - Embracing the depths to find the light within."
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <span style="color:var(--accent-green)">💻</span> Freelance Services
+                    </div>
+
+                    <div class="service-item blue">
+                        <div class="service-icon bg-blue-light">f</div>
+                        <div class="service-content">
+                            <h3>Facebook Page Manager</h3>
+                            <p>Professional Facebook page management to grow your online presence</p>
+                            <div class="check-list">
+                                <div class="check-item"><span>✔</span> Content Planning</div>
+                                <div class="check-item"><span>✔</span> Audience Engagement</div>
+                                <div class="check-item"><span>✔</span> Analytics</div>
+                                <div class="check-item"><span>✔</span> Community Mgmt</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-item purple">
+                        <div class="service-icon bg-purple-light">🎨</div>
+                        <div class="service-content">
+                            <h3>Graphic Designer</h3>
+                            <p>Creative visual solutions for your brand and marketing needs</p>
+                            <div class="check-list">
+                                <div class="check-item"><span>✔</span> Social Media Graphics</div>
+                                <div class="check-item"><span>✔</span> Logo Design</div>
+                                <div class="check-item"><span>✔</span> Posters & Banners</div>
+                                <div class="check-item"><span>✔</span> Brand Identity</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <span style="color:orange">⭐</span> Professional Skills
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Facebook Page Management</span>
+                            <span style="color:#2563eb">90%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: 90%; background: #2563eb;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Graphic Design</span>
+                            <span style="color:#9333ea">85%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: 85%; background: #9333ea;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Content Strategy</span>
+                            <span style="color:#16a34a">80%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: 80%; background: #16a34a;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Social Media Marketing</span>
+                            <span style="color:#dc2626">75%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: 75%; background: #dc2626;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <span style="color:#059669">🎓</span> Education
+                    </div>
+                    <div class="education-item">
+                        <div class="edu-icon">🏛</div>
+                        <div>
+                            <h4 style="font-size:1rem; margin-bottom:5px;">Ahsanullah University of Science and Technology</h4>
+                            <p style="font-size:0.9rem; color:gray;">Student • May 2022 - Present</p>
+                            <p style="font-size:0.9rem; color:gray; margin-top:5px;">Currently pursuing BSc in Computer science.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-right">
+                
+                <div class="card">
+                    <div class="section-header">
+                        <span style="color:#9333ea">ℹ</span> Personal Details
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Name</span>
+                        <span class="detail-value">Maruf Abdullah<br>miki</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Birth Date</span>
+                        <span class="detail-value">09/06/2000</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Location</span>
+                        <span class="detail-value">Mirpur ecb</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Relationship</span>
+                        <span class="detail-value">Single</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Language</span>
+                        <span class="detail-value">Bangla, English</span>
+                    </div>
+                </div>
+
+                <div class="contact-cta">
+                    <h3>🚀 Get In Touch</h3>
+                    <p>Interested in my freelance services? Feel free to connect with me on social media or send a message.</p>
+                    <button class="btn-white">
+                        <svg style="width:18px;height:18px;fill:#1877f2;" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        Message on Facebook
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <span style="color:#dc2626">文</span> Languages
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <span style="font-weight:600;"><span style="color:#16a34a; margin-right:5px;">●</span> Bangla</span>
+                        <span style="color:gray; font-size:0.9rem;">Native</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span style="font-weight:600;"><span style="color:#16a34a; margin-right:5px;">●</span> English</span>
+                        <span style="color:gray; font-size:0.9rem;">Conventional</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <span style="color:#f59e0b">🕒</span> Availability
+                    </div>
+                    <div style="font-weight:600; margin-bottom:10px;">
+                        <span style="color:#16a34a; margin-right:5px;">●</span> Available for Projects
+                    </div>
+                    <div style="background:#f0fdf4; color:#166534; padding:15px; border-radius:8px; font-size:0.9rem;">
+                        Currently accepting new freelance projects in Facebook Page Management and Graphic Design.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html
